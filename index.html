@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Webhook Builder | Discord</title>
+  <meta name="description" content="Painel premium para enviar mensagens organizadas no Discord via webhook, com embeds, campos, botões e links." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="grid-bg"></div>
+
+  <main class="app">
+    <header class="hero glass">
+      <div class="brand">
+        <div class="logo-box">
+          <img src="logo.png" alt="Logo Black Cars" />
+        </div>
+        <div>
+          <span class="eyebrow">Black Cars</span>
+          <h1>Black Webhook</h1>
+          <p>Crie mensagens organizadas para Discord com embeds, componentes e botões com link.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-ghost" id="btnLoadDemo" type="button">Carregar modelo</button>
+        <button class="btn btn-ghost" id="btnSaveTemplate" type="button">Salvar template</button>
+        <button class="btn btn-danger" id="btnClear" type="button">Limpar</button>
+      </div>
+    </header>
+
+    <section class="notice glass">
+      <strong>Segurança:</strong>
+      não coloque a URL do webhook fixa no código público do GitHub. Cole a URL apenas no painel quando for enviar.
+      O webhook dá permissão de postar no canal onde ele foi criado.
+    </section>
+
+    <div class="layout">
+      <section class="editor">
+        <div class="editor-overview">
+          <article class="card glass card-compact">
+            <div class="card-title">
+              <span class="icon">🔗</span>
+              <div>
+                <h2>Webhook</h2>
+                <p>Configure a URL, nome e avatar da mensagem.</p>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="webhookUrl">URL do Webhook</label>
+              <input id="webhookUrl" type="password" placeholder="https://discord.com/api/webhooks/..." autocomplete="off" />
+            </div>
+
+            <div class="two">
+              <div class="field">
+                <label for="username">Nome do Webhook</label>
+                <input id="username" type="text" value="Black Cars" />
+              </div>
+              <div class="field">
+                <label for="avatarUrl">Avatar URL</label>
+                <input id="avatarUrl" type="url" placeholder="https://imagem.png" />
+              </div>
+            </div>
+          </article>
+
+          <article class="card glass card-compact">
+            <div class="card-title">
+              <span class="icon">💬</span>
+              <div>
+                <h2>Caixa de Mensagem</h2>
+                <p>Texto principal que aparece acima do embed.</p>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="content">Mensagem</label>
+              <textarea id="content" rows="5">🚀 **Mensagem enviada pelo Black Webhook Builder**</textarea>
+            </div>
+
+            <label class="check-line">
+              <input id="allowMentions" type="checkbox" />
+              Permitir menções como @everyone, @here e cargos
+            </label>
+          </article>
+        </div>
+
+        <article class="card glass card-feature">
+          <div class="card-title with-toggle">
+            <div class="left-title">
+              <span class="icon">📌</span>
+              <div>
+                <h2>Embed Organizado</h2>
+                <p>Título, descrição, cor, imagem, thumbnail, rodapé e campos.</p>
+              </div>
+            </div>
+            <label class="switch">
+              <input id="includeEmbed" type="checkbox" checked />
+              <span></span>
+            </label>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="embedTitle">Título</label>
+              <input id="embedTitle" type="text" value="🚀 Lançamento Oficial — Black Cars" />
+            </div>
+            <div class="field">
+              <label for="embedColor">Cor</label>
+              <input id="embedColor" type="color" value="#8b5cf6" />
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="embedDescription">Descrição</label>
+            <textarea id="embedDescription" rows="5">Sistema moderno para enviar mensagens organizadas no Discord com embeds, botões e links de direcionamento.</textarea>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="embedImage">Imagem grande URL</label>
+              <input id="embedImage" type="url" placeholder="https://imagem-banner.png" />
+            </div>
+            <div class="field">
+              <label for="embedThumbnail">Thumbnail URL</label>
+              <input id="embedThumbnail" type="url" placeholder="https://logo.png" />
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="embedFooter">Rodapé</label>
+            <input id="embedFooter" type="text" value="By Black Cars" />
+          </div>
+
+          <div class="section-head">
+            <h3>Campos do Embed</h3>
+            <button class="btn btn-small" id="addField" type="button">+ Campo</button>
+          </div>
+          <div id="fieldsList" class="dynamic-list"></div>
+        </article>
+
+        <article class="card glass card-feature">
+          <div class="card-title with-toggle">
+            <div class="left-title">
+              <span class="icon">🧩</span>
+              <div>
+                <h2>Componentes e Botões</h2>
+                <p>Botões de link para site, loja, Discord, suporte, formulário e redes sociais.</p>
+              </div>
+            </div>
+            <label class="switch">
+              <input id="includeButtons" type="checkbox" checked />
+              <span></span>
+            </label>
+          </div>
+
+          <div class="section-head">
+            <h3>Botões com Link</h3>
+            <button class="btn btn-small" id="addButton" type="button">+ Botão</button>
+          </div>
+          <div id="buttonsList" class="dynamic-list"></div>
+        </article>
+      </section>
+
+      <aside class="side">
+        <article class="card glass sticky">
+          <div class="card-title">
+            <span class="icon">👁️</span>
+            <div>
+              <h2>Prévia estilo Discord</h2>
+              <p>Veja como a mensagem vai ficar.</p>
+            </div>
+          </div>
+
+          <div class="discord-preview">
+            <div class="avatar" id="previewAvatar">BC</div>
+            <div class="message-area">
+              <div class="meta">
+                <strong id="previewUsername">Black Cars</strong>
+                <span class="bot-tag">WEBHOOK</span>
+                <small>hoje às 20:00</small>
+              </div>
+
+              <div id="previewContent" class="preview-content"></div>
+
+              <div id="previewEmbed" class="preview-embed">
+                <img id="previewThumb" class="preview-thumb" alt="" />
+                <h3 id="previewEmbedTitle"></h3>
+                <p id="previewEmbedDesc"></p>
+                <div id="previewFields" class="preview-fields"></div>
+                <img id="previewImage" class="preview-image" alt="" />
+                <small id="previewFooter"></small>
+              </div>
+
+              <div id="previewButtons" class="preview-buttons"></div>
+            </div>
+          </div>
+
+          <div class="send-panel">
+            <button class="btn btn-primary" id="sendWebhook" type="button">Enviar no Discord</button>
+            <button class="btn btn-ghost" id="copyJson" type="button">Copiar JSON</button>
+          </div>
+
+          <div id="status" class="status hidden"></div>
+        </article>
+
+        <article class="card glass">
+          <div class="card-title">
+            <span class="icon">🧾</span>
+            <div>
+              <h2>Payload JSON</h2>
+              <p>JSON que será enviado para o Discord.</p>
+            </div>
+          </div>
+          <pre id="jsonOutput"></pre>
+        </article>
+
+        <article class="card glass tips">
+          <h2>Ideias para V2 Premium</h2>
+          <ul>
+            <li>Login para staff e cargos por permissão.</li>
+            <li>Vários canais salvos por nome.</li>
+            <li>Templates: lançamento, promoção, manutenção e sorteio.</li>
+            <li>Histórico de mensagens enviadas.</li>
+            <li>Agendamento de postagem.</li>
+            <li>Backend para esconder a URL real dos webhooks.</li>
+          </ul>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
